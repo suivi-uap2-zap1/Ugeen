@@ -12,14 +12,14 @@ html,body{background:var(--bg);color:var(--txt);font-family:'Noto Sans Arabic','
 body{min-height:100vh}
 .gate{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
 .gate .box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
-.gate .mark{width:56px;height:56px;border-radius:16px;font-size:24px;margin-bottom:16px}
+.gate .mark{width:56px;height:56px;border-radius:16px;font-size:24px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2))}
 .gate h1{font-size:22px;margin-bottom:6px}
 .gate p.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
 .shell{display:flex;min-height:100vh}
 main{flex:1;padding:30px 32px;min-width:0}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
 h1{font-size:28px}
-.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:9px 18px;font-size:14px;color:var(--dim);cursor:pointer;user-select:none}
 .chip.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
@@ -32,31 +32,38 @@ h1{font-size:28px}
 .ok{background:rgba(46,204,113,.15);color:#4ade80}
 .off{background:rgba(255,193,7,.15);color:#fbbf24}
 .exp{background:rgba(229,72,58,.15);color:#ff6b6b}
-.row2{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #1C2334}
+.row2{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #1C2334;flex-wrap:wrap}
 .a{color:#A78BFA;font-size:14px;cursor:pointer}
 .a.danger{color:#ff6b6b}
-section.form{width:400px;flex:0 0 400px;background:#0E1118;border-right:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column}
+.a.gold{color:var(--gold)}
+section.form{width:400px;flex:0 0 400px;background:#0E1118;border-right:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;overflow-y:auto}
 section.form h2{font-size:20px;margin-bottom:14px}
 label{display:block;font-size:13px;color:var(--dim);margin:10px 0 6px}
-input[type=text],input[type=password],input[type=date]{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:#fff;font-size:15px;font-family:inherit;width:100%}
-input:focus{outline:none;border-color:var(--g1)}
+input[type=text],input[type=password],input[type=date],input[type=datetime-local],textarea{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:#fff;font-size:15px;font-family:inherit;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--g1)}
 input.mono{direction:ltr;text-align:left}
 .btn{margin-top:20px;background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:14px;border-radius:12px;cursor:pointer;width:100%}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:500;margin-top:8px}
+.btn.mini{width:auto;margin:0;padding:9px 16px;font-size:13px;border-radius:20px}
 .hint{color:var(--dim);font-size:12px;margin-top:14px;text-align:center}
 .msg{font-size:13px;margin-top:10px;min-height:16px}
 .msg.err{color:#ff6b6b}.msg.ok{color:#4ade80}
 .chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--dim)}
 .chk input{width:18px;height:18px;accent-color:#6D5BFF}
 .hide{display:none!important}
-@media(max-width:1000px){section.form{width:44vw;flex:0 0 44vw;padding:16px 14px}main{padding:16px}.grid{grid-template-columns:1fr}h1{font-size:20px}header{gap:10px}.chip{padding:7px 13px;font-size:12px}section.form h2{font-size:17px}label{font-size:12px}input[type=text],input[type=password],input[type=date]{padding:10px 11px;font-size:13px}.btn{font-size:14px;padding:12px}}
+.overlay{position:fixed;inset:0;background:rgba(4,6,12,.72);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
+.modal h3{font-size:17px;margin-bottom:6px}
+.modal .sub{color:var(--dim);font-size:12px;margin-bottom:12px}
+@media(max-width:1000px){section.form{width:44vw;flex:0 0 44vw;padding:16px 14px}main{padding:16px}.grid{grid-template-columns:1fr}h1{font-size:20px}header{gap:10px}.chip{padding:7px 13px;font-size:12px}section.form h2{font-size:17px}label{font-size:12px}input[type=text],input[type=password],input[type=date],input[type=datetime-local],textarea{padding:10px 11px;font-size:13px}.btn{font-size:14px;padding:12px}}
 </style>
 </head>
 <body>
 
 <div class="gate" id="gateSetup">
   <div class="box">
-    <div class="mark" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2))">▶</div>
+    <div class="mark">▶</div>
     <h1>Ugeen — صفحة التحكم</h1>
     <p class="sub">أول مرة: أنشئ كلمة سر التحكم ديالك</p>
     <label>كلمة سر التحكم</label><input id="setupKey" type="password" placeholder="6 حروف على الأقل">
@@ -68,7 +75,7 @@ input.mono{direction:ltr;text-align:left}
 
 <div class="gate hide" id="gateLogin">
   <div class="box">
-    <div class="mark" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2))">▶</div>
+    <div class="mark">▶</div>
     <h1>Ugeen — صفحة التحكم</h1>
     <p class="sub">دخل بكلمة سر التحكم</p>
     <label>كلمة السر</label><input id="keyInput" type="password" placeholder="كلمة السر">
@@ -86,9 +93,11 @@ input.mono{direction:ltr;text-align:left}
         <span class="chip" data-f="on">مفعل</span>
         <span class="chip" data-f="off">موقوف</span>
         <span class="chip" data-f="exp">منتهي</span>
+        <button class="btn mini" id="broadcastBtn">رسالة للكل</button>
       </div>
     </header>
     <div class="grid" id="grid"></div>
+    <div class="msg" id="listMsg"></div>
   </main>
 
   <section class="form">
@@ -98,7 +107,7 @@ input.mono{direction:ltr;text-align:left}
     <label>لاين Ugeen — السيرفر</label><input id="fHost" class="mono" value="https://ugeen.live:25463">
     <label>لاين Ugeen — المستخدم</label><input id="fLuser" class="mono" placeholder="line-user">
     <label>لاين Ugeen — كلمة السر</label><input id="fLpass" class="mono" placeholder="••••••">
-    <label>كيسالي فـ</label><input id="fExp" type="date">
+    <label>كيسالي فـ (افتراضي 30 يوم)</label><input id="fExp" type="date">
     <div class="chk"><input id="fActive" type="checkbox" checked><span>الحساب مفعل</span></div>
     <button class="btn" id="saveBtn">حفظ الحساب</button>
     <button class="btn ghost hide" id="cancelBtn">إلغاء التعديل</button>
@@ -107,11 +116,26 @@ input.mono{direction:ltr;text-align:left}
   </section>
 </div>
 
+<div class="overlay hide" id="msgOverlay">
+  <div class="modal">
+    <h3 id="msgTitle">رسالة</h3>
+    <p class="sub" id="msgSub"></p>
+    <label>نص الرسالة</label><textarea id="mBody" placeholder="مثال: غادي نديرو صيانة الليلة من 12 حتى 2"></textarea>
+    <label>كتبان من (اختياري)</label><input id="mStart" type="datetime-local">
+    <label>حتال (اختياري — كتختفي بوحدها)</label><input id="mEnd" type="datetime-local">
+    <div class="chk"><input id="mActive" type="checkbox" checked><span>مفعلة</span></div>
+    <button class="btn" id="mSave">صيفط الرسالة</button>
+    <button class="btn ghost" id="mCancel">إلغاء</button>
+    <div class="msg" id="mMsg"></div>
+  </div>
+</div>
+
 <script>
 const API='https://drrpfjfafzibovpbphta.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_AmYsgn55E3SHMFiEBa4nFQ_Ycrs-aHt';
+const DEF_HOST='https://ugeen.live:25463';
 let adminKey=sessionStorage.getItem('ugeen_key')||'';
-let rows=[],filter='all',editId=null;
+let rows=[],filter='all',editId=null,msgUser=null;
 const $=id=>document.getElementById(id);
 
 async function rpc(fn,body){
@@ -123,11 +147,10 @@ async function rpc(fn,body){
 }
 function setMsg(id,text,ok){const el=$(id);el.textContent=text||'';el.className='msg '+(ok?'ok':'err')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function statusOf(x){
-  if(x.expires && x.expires < todayStr()) return 'exp';
-  return x.active?'on':'off';
-}
+function pad(n){return String(n).padStart(2,'0')}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function plusDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function statusOf(x){ if(x.expires && x.expires < todayStr()) return 'exp'; return x.active?'on':'off' }
 const LABEL={on:'مفعل',off:'موقوف',exp:'منتهي'};
 
 $('setupBtn').onclick=async()=>{
@@ -155,14 +178,14 @@ async function boot(){
 
 function enter(){
   $('gateSetup').classList.add('hide');$('gateLogin').classList.add('hide');$('panel').classList.remove('hide');
-  load();
+  resetForm();load();
 }
 
 async function load(){
   const r=await rpc('ugeen_admin_list',{p_key:adminKey});
   if(!r.ok){
     if(r.error==='bad_key'){sessionStorage.removeItem('ugeen_key');adminKey='';$('panel').classList.add('hide');$('gateLogin').classList.remove('hide');setMsg('loginMsg','كلمة السر ما بقاتش صالحة');return}
-    setMsg('formMsg','تعذر تحميل الحسابات');return;
+    setMsg('listMsg','تعذر تحميل الحسابات');return;
   }
   rows=r.rows||[];render();
 }
@@ -177,7 +200,11 @@ function render(){
       <div class="row1"><b>${esc(x.app_user)}</b><span class="pill ${st}">${LABEL[st]}</span></div>
       <div class="meta"><span>اللاين</span><i class="mono">${esc(x.line_user||'')}</i></div>
       <div class="meta"><span>كيسالي</span><i class="mono">${esc(x.expires||'—')}</i></div>
-      <div class="row2"><span class="a" onclick="editAcc('${x.id}')">تعديل</span><span class="a danger" onclick="delAcc('${x.id}')">حذف</span></div>
+      <div class="row2">
+        <span class="a gold" onclick="openMsg('${esc(x.app_user)}')">رسالة</span>
+        <span class="a" onclick="editAcc('${x.id}')">تعديل</span>
+        <span class="a danger" onclick="delAcc('${x.id}')">حذف</span>
+      </div>
     </div>`;
   }).join('');
 }
@@ -195,10 +222,10 @@ window.editAcc=id=>{
   $('cancelBtn').classList.remove('hide');
   $('fUser').value=x.app_user||'';
   $('fPass').value='';
-  $('fHost').value=x.line_host||'https://ugeen.live:25463';
+  $('fHost').value=x.line_host||DEF_HOST;
   $('fLuser').value=x.line_user||'';
   $('fLpass').value='';
-  $('fExp').value=x.expires||'';
+  $('fExp').value=x.expires||plusDays(30);
   $('fActive').checked=!!x.active;
   setMsg('formMsg','');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -215,7 +242,9 @@ function resetForm(){
   $('formTitle').textContent='زيد حساب';
   $('saveBtn').textContent='حفظ الحساب';
   $('cancelBtn').classList.add('hide');
-  ['fUser','fPass','fLuser','fLpass','fExp'].forEach(i=>$(i).value='');$('fHost').value='https://ugeen.live:25463';
+  ['fUser','fPass','fLuser','fLpass'].forEach(i=>$(i).value='');
+  $('fHost').value=DEF_HOST;
+  $('fExp').value=plusDays(30);
   $('fActive').checked=true;
   setMsg('formMsg','');
 }
@@ -223,16 +252,11 @@ $('cancelBtn').onclick=resetForm;
 
 $('saveBtn').onclick=async()=>{
   const body={
-    p_key:adminKey,
-    p_id:editId,
-    p_user:$('fUser').value.trim(),
-    p_pass:$('fPass').value,
-    p_host:$('fHost').value.trim(),
-    p_luser:$('fLuser').value.trim(),
-    p_lpass:$('fLpass').value.trim(),
-    p_label:$('fUser').value.trim(),
-    p_active:$('fActive').checked,
-    p_expires:$('fExp').value||null
+    p_key:adminKey,p_id:editId,
+    p_user:$('fUser').value.trim(),p_pass:$('fPass').value,
+    p_host:$('fHost').value.trim(),p_luser:$('fLuser').value.trim(),p_lpass:$('fLpass').value.trim(),
+    p_label:$('fUser').value.trim(),p_active:$('fActive').checked,
+    p_expires:$('fExp').value||plusDays(30)
   };
   if(!body.p_user) return setMsg('formMsg','كتب اسم المستخدم');
   if(!editId && !body.p_pass) return setMsg('formMsg','كتب كلمة السر ديال التطبيق');
@@ -243,6 +267,33 @@ $('saveBtn').onclick=async()=>{
   $('saveBtn').disabled=false;
   if(r.ok){ const wasEdit=!!editId; resetForm(); await load(); setMsg('formMsg',wasEdit?'تعدل الحساب':'تزاد الحساب',true); }
   else setMsg('formMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':'تعذر الحفظ');
+};
+
+/* ---------- messages ---------- */
+function openMsg(user){
+  msgUser=user||null;
+  $('msgTitle').textContent = user? ('رسالة لـ '+user) : 'رسالة للكل';
+  $('msgSub').textContent = user? 'كتظهر فالتطبيق ديال هاد الحساب.' : 'كتظهر فالتطبيقات كاملة.';
+  $('mBody').value='';$('mStart').value='';$('mEnd').value='';$('mActive').checked=true;
+  setMsg('mMsg','');
+  $('msgOverlay').classList.remove('hide');
+}
+$('broadcastBtn').onclick=()=>openMsg(null);
+$('mCancel').onclick=()=>$('msgOverlay').classList.add('hide');
+$('msgOverlay').onclick=e=>{ if(e.target===$('msgOverlay')) $('msgOverlay').classList.add('hide'); };
+
+$('mSave').onclick=async()=>{
+  const body={
+    p_key:adminKey,p_id:null,p_user:msgUser,
+    p_body:$('mBody').value.trim(),
+    p_starts:$('mStart').value? new Date($('mStart').value).toISOString():null,
+    p_ends:$('mEnd').value? new Date($('mEnd').value).toISOString():null,
+    p_active:$('mActive').checked
+  };
+  if(!body.p_body) return setMsg('mMsg','كتب نص الرسالة');
+  const r=await rpc('ugeen_msgs_save',body);
+  if(r.ok){ $('msgOverlay').classList.add('hide'); setMsg('listMsg','تصيفطت الرسالة',true); }
+  else setMsg('mMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':'تعذر الإرسال');
 };
 
 boot();
