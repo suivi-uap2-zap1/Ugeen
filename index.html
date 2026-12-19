@@ -113,6 +113,13 @@ input.mono{direction:ltr;text-align:left}
     <button class="btn ghost hide" id="cancelBtn">إلغاء التعديل</button>
     <div class="msg" id="formMsg"></div>
     <p class="hint">اللاين ما كيبانش للمستخدم فالتطبيق.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0 6px">
+    <h2 style="font-size:16px">تنبيهات التلغرام</h2>
+    <label>توكن البوت</label><input id="tgToken" class="mono" placeholder="123456:ABC...">
+    <label>Chat ID</label><input id="tgChat" class="mono" placeholder="123456789">
+    <button class="btn ghost" id="tgSave">حفظ الإعدادات</button>
+    <button class="btn ghost" id="tgTest">صيفط تجربة</button>
+    <div class="msg" id="tgMsg"></div>
   </section>
 </div>
 
@@ -178,7 +185,7 @@ async function boot(){
 
 function enter(){
   $('gateSetup').classList.add('hide');$('gateLogin').classList.add('hide');$('panel').classList.remove('hide');
-  resetForm();load();
+  resetForm();load();loadTg();
 }
 
 async function load(){
@@ -294,6 +301,20 @@ $('mSave').onclick=async()=>{
   const r=await rpc('ugeen_msgs_save',body);
   if(r.ok){ $('msgOverlay').classList.add('hide'); setMsg('listMsg','تصيفطت الرسالة',true); }
   else setMsg('mMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':'تعذر الإرسال');
+};
+
+async function loadTg(){
+  const r=await rpc('ugeen_tg_get',{p_key:adminKey});
+  if(r.ok){ if(r.chat) $('tgChat').value=r.chat; if(r.has_token) $('tgToken').placeholder='محفوظ ديجا (خليه خاوي باش ما يتبدلش)'; }
+}
+$('tgSave').onclick=async()=>{
+  const r=await rpc('ugeen_tg_set',{p_key:adminKey,p_token:$('tgToken').value.trim()||null,p_chat:$('tgChat').value.trim()||null});
+  if(r.ok){ setMsg('tgMsg','تحفظو',true); $('tgToken').value=''; loadTg(); } else setMsg('tgMsg','تعذر الحفظ');
+};
+$('tgTest').onclick=async()=>{
+  const r=await rpc('ugeen_tg_test',{p_key:adminKey});
+  if(r.ok) setMsg('tgMsg','تصيفطت تجربة للتلغرام',true);
+  else setMsg('tgMsg', r.error==='not_configured'?'عمر التوكن و chat id وحفظ':'تعذر الإرسال');
 };
 
 boot();
