@@ -95,7 +95,7 @@ input.mono{direction:ltr;text-align:left}
     <h2 id="formTitle">زيد حساب</h2>
     <label>اسم المستخدم ديال التطبيق</label><input id="fUser" class="mono" placeholder="new01">
     <label>كلمة السر ديال التطبيق</label><input id="fPass" type="password" placeholder="••••••••">
-    <label>لاين Ugeen — السيرفر</label><input id="fHost" class="mono" placeholder="https://ugeen.live:25463">
+    <label>لاين Ugeen — السيرفر</label><input id="fHost" class="mono" value="https://ugeen.live:25463">
     <label>لاين Ugeen — المستخدم</label><input id="fLuser" class="mono" placeholder="line-user">
     <label>لاين Ugeen — كلمة السر</label><input id="fLpass" class="mono" placeholder="••••••">
     <label>كيسالي فـ</label><input id="fExp" type="date">
@@ -195,7 +195,7 @@ window.editAcc=id=>{
   $('cancelBtn').classList.remove('hide');
   $('fUser').value=x.app_user||'';
   $('fPass').value='';
-  $('fHost').value=x.line_host||'';
+  $('fHost').value=x.line_host||'https://ugeen.live:25463';
   $('fLuser').value=x.line_user||'';
   $('fLpass').value='';
   $('fExp').value=x.expires||'';
@@ -215,7 +215,7 @@ function resetForm(){
   $('formTitle').textContent='زيد حساب';
   $('saveBtn').textContent='حفظ الحساب';
   $('cancelBtn').classList.add('hide');
-  ['fUser','fPass','fHost','fLuser','fLpass','fExp'].forEach(i=>$(i).value='');
+  ['fUser','fPass','fLuser','fLpass','fExp'].forEach(i=>$(i).value='');$('fHost').value='https://ugeen.live:25463';
   $('fActive').checked=true;
   setMsg('formMsg','');
 }
