@@ -61,7 +61,7 @@ input.mono{direction:ltr;text-align:left}
 </head>
 <body>
 
-<div class="gate" id="gateSetup">
+<div class="gate hide" id="gateSetup">
   <div class="box">
     <div class="mark">▶</div>
     <h1>Ugeen — صفحة التحكم</h1>
@@ -209,8 +209,8 @@ $('loginBtn').onclick=async()=>{
 async function boot(){
   if(adminKey && await rpc('ugeen_admin_check',{p_key:adminKey})===true) return enter();
   const r=await rpc('ugeen_admin_setup',{p_key:'x'});
-  if(r.error==='already_set') $('gateLogin').classList.remove('hide');
-  else $('gateSetup').classList.remove('hide');
+  if(r.error==='already_set'){ $('gateSetup').classList.add('hide'); $('gateLogin').classList.remove('hide'); }
+  else { $('gateLogin').classList.add('hide'); $('gateSetup').classList.remove('hide'); }
 }
 
 function enter(){
