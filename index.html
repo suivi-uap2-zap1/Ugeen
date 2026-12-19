@@ -110,6 +110,7 @@ input.mono{direction:ltr;text-align:left}
     <label>كيسالي فـ (افتراضي 30 يوم)</label><input id="fExp" type="date">
     <div class="chk"><input id="fActive" type="checkbox" checked><span>الحساب مفعل</span></div>
     <button class="btn" id="saveBtn">حفظ الحساب</button>
+    <button class="btn ghost" id="testBtn">فحص اللاين</button>
     <button class="btn ghost hide" id="cancelBtn">إلغاء التعديل</button>
     <div class="msg" id="formMsg"></div>
     <p class="hint">اللاين ما كيبانش للمستخدم فالتطبيق.</p>
@@ -119,6 +120,7 @@ input.mono{direction:ltr;text-align:left}
     <label>Chat ID</label><input id="tgChat" class="mono" placeholder="123456789">
     <button class="btn ghost" id="tgSave">حفظ الإعدادات</button>
     <button class="btn ghost" id="tgTest">صيفط تجربة</button>
+    <button class="btn ghost" id="tgFind">جيب Chat ID أوتوماتيك</button>
     <div class="msg" id="tgMsg"></div>
   </section>
 </div>
@@ -276,6 +278,19 @@ $('saveBtn').onclick=async()=>{
   else setMsg('formMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':'تعذر الحفظ');
 };
 
+$('testBtn').onclick=async()=>{
+  const host=($('fHost').value.trim()||DEF_HOST).replace(/\/+$/,'');
+  const u=$('fLuser').value.trim(), pw=$('fLpass').value;
+  if(!u||!pw) return setMsg('formMsg','عمر مستخدم وكلمة سر اللاين باش نفحصو');
+  setMsg('formMsg','كنفحص اللاين...');
+  const url=host+'/player_api.php?username='+encodeURIComponent(u)+'&password='+encodeURIComponent(pw);
+  try{
+    const r=await fetch(url,{method:'GET'});
+    const txt=(await r.text()).slice(0,300);
+    setMsg('formMsg','HTTP '+r.status+' — '+txt, r.ok);
+  }catch(e){ setMsg('formMsg','ما قدرناش نوصلو للسيرفر من المتصفح (CORS أو الشبكة).'); }
+};
+
 /* ---------- messages ---------- */
 function openMsg(user){
   msgUser=user||null;
@@ -310,6 +325,12 @@ async function loadTg(){
 $('tgSave').onclick=async()=>{
   const r=await rpc('ugeen_tg_set',{p_key:adminKey,p_token:$('tgToken').value.trim()||null,p_chat:$('tgChat').value.trim()||null});
   if(r.ok){ setMsg('tgMsg','تحفظو',true); $('tgToken').value=''; loadTg(); } else setMsg('tgMsg','تعذر الحفظ');
+};
+$('tgFind').onclick=async()=>{
+  setMsg('tgMsg','كنقلب فالتلغرام...');
+  const r=await rpc('ugeen_tg_discover',{p_key:adminKey});
+  if(r.ok){ $('tgChat').value=r.chat; setMsg('tgMsg','لقيت الـ chat id: '+r.chat,true); }
+  else setMsg('tgMsg', r.error==='no_token'?'حط التوكن وحفظ قبل':(r.error==='no_updates'?'صيفط /start للبوت من التلغرام وعاود'));
 };
 $('tgTest').onclick=async()=>{
   const r=await rpc('ugeen_tg_test',{p_key:adminKey});
