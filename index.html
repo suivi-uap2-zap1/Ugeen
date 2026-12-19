@@ -66,7 +66,7 @@ input.mono{direction:ltr;text-align:left}
     <div class="mark">▶</div>
     <h1>Ugeen — صفحة التحكم</h1>
     <p class="sub">أول مرة: أنشئ كلمة سر التحكم ديالك</p>
-    <label>كلمة سر التحكم</label><input id="setupKey" type="password" placeholder="6 حروف على الأقل">
+    <label>كلمة سر التحكم (6 حروف على الأقل)</label><input id="setupKey" type="password" placeholder="6 حروف على الأقل">
     <label>عاود كتبها</label><input id="setupKey2" type="password" placeholder="نفس الكلمة">
     <button class="btn" id="setupBtn">إنشاء</button>
     <div class="msg" id="setupMsg"></div>
@@ -140,6 +140,15 @@ input.mono{direction:ltr;text-align:left}
 </div>
 
 <script>
+window.addEventListener('error',function(e){
+  try{
+    var b=document.getElementById('bootErr');
+    if(!b){ b=document.createElement('div'); b.id='bootErr'; b.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#7f1d1d;color:#fff;padding:10px;font:12px system-ui;z-index:999'; document.body.appendChild(b); }
+    b.textContent='خطأ فالصفحة: '+(e.message||'JS');
+  }catch(x){}
+});
+</script>
+<script>
 const API='https://drrpfjfafzibovpbphta.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_AmYsgn55E3SHMFiEBa4nFQ_Ycrs-aHt';
 const DEF_HOST='https://ugeen.live:25463';
@@ -151,8 +160,13 @@ async function rpc(fn,body){
   try{
     const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify(body||{})});
     const t=await r.text();
-    try{return JSON.parse(t)}catch(e){return {ok:false,error:t||('HTTP '+r.status)}}
-  }catch(e){return {ok:false,error:'network'}}
+    if(!r.ok){
+      let msg=t;
+      try{ const j=JSON.parse(t); msg=(j.message||j.hint||t); }catch(e){}
+      return {ok:false,error:'HTTP '+r.status+(msg?(' — '+String(msg).slice(0,180)):'')};
+    }
+    try{return JSON.parse(t)}catch(e){return {ok:false,error:'HTTP '+r.status+' — رد غير متوقع'}}
+  }catch(e){return {ok:false,error:'شبكة: '+(e&&e.message?e.message:'ما كاين اتصال')}}
 }
 function setMsg(id,text,ok){const el=$(id);el.textContent=text||'';el.className='msg '+(ok?'ok':'err')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -163,19 +177,33 @@ function statusOf(x){ if(x.expires && x.expires < todayStr()) return 'exp'; retu
 const LABEL={on:'مفعل',off:'موقوف',exp:'منتهي'};
 
 $('setupBtn').onclick=async()=>{
+  const btn=$('setupBtn');
   const a=$('setupKey').value.trim(),b=$('setupKey2').value.trim();
+  setMsg('setupMsg','');
   if(a.length<6) return setMsg('setupMsg','كلمة السر خاصها 6 حروف على الأقل');
   if(a!==b) return setMsg('setupMsg','الكلمتين ما متساويينش');
+  btn.disabled=true; btn.textContent='كنسجل...';
   const r=await rpc('ugeen_admin_setup',{p_key:a});
-  if(r.ok){adminKey=a;sessionStorage.setItem('ugeen_key',a);enter();}
-  else setMsg('setupMsg',r.error==='already_set'?'كلمة السر ديجا موجودة، دخل بها':(r.error==='network'?'ما كاين اتصال':'خطأ'));
+  btn.disabled=false; btn.textContent='إنشاء';
+  if(r.ok){adminKey=a;sessionStorage.setItem('ugeen_key',a);enter();return;}
+  if(r.error==='already_set'){
+    setMsg('setupMsg','كلمة السر ديجا موجودة. دخل بيها.');
+    $('gateSetup').classList.add('hide'); $('gateLogin').classList.remove('hide');
+    return;
+  }
+  setMsg('setupMsg','ما تسجلتش: '+r.error);
 };
 
 $('loginBtn').onclick=async()=>{
-  const k=$('keyInput').value.trim();
+  const btn=$('loginBtn'); const k=$('keyInput').value.trim();
+  setMsg('loginMsg','');
+  if(!k) return setMsg('loginMsg','كتب كلمة السر');
+  btn.disabled=true; btn.textContent='كندخل...';
   const ok=await rpc('ugeen_admin_check',{p_key:k});
+  btn.disabled=false; btn.textContent='دخول';
   if(ok===true){adminKey=k;sessionStorage.setItem('ugeen_key',k);enter();}
-  else setMsg('loginMsg','كلمة السر غالطة');
+  else if(ok===false) setMsg('loginMsg','كلمة السر غالطة');
+  else setMsg('loginMsg','ما قدرناش نتحققو: '+(ok&&ok.error?ok.error:'خطأ'));
 };
 
 async function boot(){
@@ -330,7 +358,7 @@ $('tgFind').onclick=async()=>{
   setMsg('tgMsg','كنقلب فالتلغرام...');
   const r=await rpc('ugeen_tg_discover',{p_key:adminKey});
   if(r.ok){ $('tgChat').value=r.chat; setMsg('tgMsg','لقيت الـ chat id: '+r.chat,true); }
-  else setMsg('tgMsg', r.error==='no_token'?'حط التوكن وحفظ قبل':(r.error==='no_updates'?'صيفط /start للبوت من التلغرام وعاود'));
+  else setMsg('tgMsg', r.error==='no_token'?'حط التوكن وحفظ قبل':(r.error==='no_updates'?'صيفط /start للبوت من التلغرام وعاود':'تعذر، عاود'));
 };
 $('tgTest').onclick=async()=>{
   const r=await rpc('ugeen_tg_test',{p_key:adminKey});
