@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimoTele — صفحة التحكم</title>
+<style>
+:root{--bg:#080B16;--card:#131A2E;--line:#252E4A;--txt:#F1F3FA;--dim:#8B93AD;--a:#6D5BFF;--b:#B04CFF;--ok:#2ECC71;--bad:#E5334B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-size:18px}
+h1{font-size:19px;margin:0}
+.sub{color:var(--dim);font-size:12px;margin-top:2px}
+main{max-width:1080px;margin:0 auto;padding:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{font-size:15px;margin:0 0 14px;color:var(--txt)}
+label{display:block;font-size:12px;color:var(--dim);margin:10px 0 5px}
+input,select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0D1220;color:var(--txt);font-size:14px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:500}
+button.small{padding:6px 12px;font-size:12px;border-radius:8px}
+button.danger{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--dim);font-weight:600;font-size:12px}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px}
+.on{background:rgba(46,204,113,.15);color:var(--ok)}
+.off{background:rgba(229,51,75,.15);color:var(--bad)}
+.msg{margin-top:12px;font-size:13px;min-height:18px}
+.msg.err{color:#FF6B6B}.msg.ok{color:var(--ok)}
+.hide{display:none}
+.scroll{overflow-x:auto}
+.mono{font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">▶</div>
+  <div><h1>SimoTele — صفحة التحكم</h1><div class="sub">إدارة حسابات التطبيق والخطوط</div></div>
+</header>
+<main>
+
+<div class="card" id="setupCard">
+  <h2>أول مرة: أنشئ كلمة سر التحكم</h2>
+  <p class="sub" style="margin:0 0 6px">هاد الكلمة كتحمي هاد الصفحة. خبيها عندك.</p>
+  <div class="grid">
+    <div><label>كلمة سر التحكم</label><input id="setupKey" type="password" placeholder="6 حروف على الأقل"></div>
+    <div><label>عاود كتبها</label><input id="setupKey2" type="password" placeholder="نفس الكلمة"></div>
+  </div>
+  <div style="margin-top:14px"><button id="setupBtn">إنشاء</button></div>
+  <div class="msg" id="setupMsg"></div>
+</div>
+
+<div class="card hide" id="loginCard">
+  <h2>دخول للتحكم</h2>
+  <div class="grid">
+    <div><label>كلمة سر التحكم</label><input id="keyInput" type="password" placeholder="كلمة السر"></div>
+  </div>
+  <div style="margin-top:14px"><button id="loginBtn">دخول</button></div>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<div class="hide" id="panel">
+  <div class="card">
+    <h2>إضافة حساب جديد</h2>
+    <div class="grid">
+      <div><label>اسم المستخدم فالتطبيق</label><input id="fUser" placeholder="مثال: abdo"></div>
+      <div><label>كلمة السر فالتطبيق</label><input id="fPass" placeholder="كلمة السر"></div>
+      <div><label>الاسم المعروض</label><input id="fLabel" placeholder="مثال: عبدو"></div>
+      <div><label>السيرفر (host:port)</label><input id="fHost" placeholder="http://ugeen.live:25463" class="mono"></div>
+      <div><label>مستخدم الخط</label><input id="fLuser" class="mono"></div>
+      <div><label>كلمة سر الخط</label><input id="fLpass" class="mono"></div>
+      <div><label>تاريخ الانتهاء (اختياري)</label><input id="fExp" type="date"></div>
+    </div>
+    <div style="margin-top:14px"><button id="addBtn">زيد الحساب</button></div>
+    <div class="msg" id="addMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>الحسابات</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>المستخدم</th><th>الاسم</th><th>السيرفر</th><th>مستخدم الخط</th><th>الحالة</th><th>الانتهاء</th><th></th></tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="sub">...</td></tr></tbody>
+      </table>
+    </div>
+    <div class="msg" id="listMsg"></div>
+  </div>
+</div>
+
+</main>
+<script>
+const API='https://drrpfjfafzibovpbphta.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_AmYsgn55E3SHMFiEBa4nFQ_Ycrs-aHt';
+let adminKey=sessionStorage.getItem('simotele_key')||'';
+
+async function rpc(fn,body){
+  const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify(body||{})});
+  const t=await r.text();
+  try{return JSON.parse(t)}catch(e){return {ok:false,error:t||('HTTP '+r.status)}}
+}
+const $=id=>document.getElementById(id);
+function setMsg(id,text,ok){const el=$(id);el.textContent=text||'';el.className='msg '+(ok?'ok':'err')}
+
+$('setupBtn').onclick=async()=>{
+  const a=$('setupKey').value.trim(),b=$('setupKey2').value.trim();
+  if(a.length<6) return setMsg('setupMsg','كلمة السر خاصها 6 حروف على الأقل');
+  if(a!==b) return setMsg('setupMsg','الكلمتين ما متساويينش');
+  const r=await rpc('ugeen_admin_setup',{p_key:a});
+  if(r.ok){adminKey=a;sessionStorage.setItem('simotele_key',a);enterPanel();}
+  else setMsg('setupMsg',r.error==='already_set'?'كلمة السر ديجا موجودة، دخل بها':(r.error||'خطأ'));
+};
+
+$('loginBtn').onclick=async()=>{
+  const k=$('keyInput').value.trim();
+  const ok=await rpc('ugeen_admin_check',{p_key:k});
+  if(ok===true){adminKey=k;sessionStorage.setItem('simotele_key',k);enterPanel();}
+  else setMsg('loginMsg','كلمة السر غالطة');
+};
+
+async function boot(){
+  const ok=adminKey?await rpc('ugeen_admin_check',{p_key:adminKey}):false;
+  if(ok===true){enterPanel();return}
+  // a short probe key tells us whether an admin key already exists:
+  // too_short = none set yet, already_set = one exists
+  const r=await rpc('ugeen_admin_setup',{p_key:'x'});
+  if(r.error==='already_set'){$('loginCard').classList.remove('hide');}
+  else {$('setupCard').classList.remove('hide');}
+}
+
+function enterPanel(){
+  $('setupCard').classList.add('hide');$('loginCard').classList.add('hide');$('panel').classList.remove('hide');
+  loadRows();
+}
+
+async function loadRows(){
+  const r=await rpc('ugeen_admin_list',{p_key:adminKey});
+  if(!r.ok){ if(r.error==='bad_key'){sessionStorage.removeItem('simotele_key');adminKey='';$('panel').classList.add('hide');$('loginCard').classList.remove('hide');setMsg('loginMsg','كلمة السر ما بقاتش صالحة');return} setMsg('listMsg',r.error||'خطأ'); return }
+  const rows=r.rows||[];
+  if(!rows.length){$('rows').innerHTML='<tr><td colspan="7" class="sub">ما كاين حتى حساب</td></tr>';return}
+  $('rows').innerHTML=rows.map(x=>`<tr>
+    <td class="mono">${esc(x.app_user)}</td>
+    <td>${esc(x.label||'')}</td>
+    <td class="mono">${esc(x.line_host||'')}</td>
+    <td class="mono">${esc(x.line_user||'')}</td>
+    <td><span class="pill ${x.active?'on':'off'}">${x.active?'مفعل':'موقوف'}</span></td>
+    <td class="mono">${esc(x.expires||'')}</td>
+    <td style="text-align:left">
+      <button class="small ghost" onclick="toggleActive('${x.id}',${x.active?false:true})">${x.active?'وقف':'فعل'}</button>
+      <button class="small danger" onclick="delRow('${x.id}')">حذف</button>
+    </td></tr>`).join('');
+}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+window.delRow=async(id)=>{
+  if(!confirm('تحذف هاد الحساب؟')) return;
+  const r=await rpc('ugeen_admin_delete',{p_key:adminKey,p_id:id});
+  if(r.ok) loadRows(); else setMsg('listMsg',r.error||'خطأ');
+};
+
+window.toggleActive=async(id,active)=>{
+  const row=(await rpc('ugeen_admin_list',{p_key:adminKey})).rows.find(x=>x.id===id);
+  if(!row) return;
+  const r=await rpc('ugeen_admin_save',{p_key:adminKey,p_id:id,p_user:row.app_user,p_pass:'',p_host:row.line_host,p_luser:row.line_user,p_lpass:'',p_label:row.label,p_active:active,p_expires:row.expires||null});
+  if(r.ok) loadRows(); else setMsg('listMsg',r.error||'خطأ');
+};
+
+$('addBtn').onclick=async()=>{
+  const body={
+    p_key:adminKey,p_id:null,
+    p_user:$('fUser').value.trim(),p_pass:$('fPass').value,
+    p_host:$('fHost').value.trim(),p_luser:$('fLuser').value.trim(),p_lpass:$('fLpass').value.trim(),
+    p_label:$('fLabel').value.trim(),p_active:true,p_expires:$('fExp').value||null
+  };
+  if(!body.p_user||!body.p_pass||!body.p_host||!body.p_luser||!body.p_lpass) return setMsg('addMsg','عمر جميع الخانات الضرورية');
+  const r=await rpc('ugeen_admin_save',body);
+  if(r.ok){setMsg('addMsg','تزاد الحساب',true);['fUser','fPass','fLabel','fLuser','fLpass','fExp'].forEach(i=>$(i).value='');loadRows();}
+  else setMsg('addMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':(r.error||'خطأ'));
+};
+
+boot();
+</script>
+</body>
+</html>
