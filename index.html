@@ -2,147 +2,159 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Ugeen — صفحة التحكم</title>
 <style>
-:root{--bg:#0B0D12;--card:#141926;--card2:#1B2233;--txt:#EDEDED;--dim:#8A90A0;--gold:#D4AF37;
---g1:#6D5BFF;--g2:#B04CFF;--line:#252E4A}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--txt);font-family:'Noto Sans Arabic','Noto Kufi Arabic',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-body{min-height:100vh}
-.gate{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.gate .box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
-.gate .mark{width:56px;height:56px;border-radius:16px;font-size:24px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2))}
-.gate h1{font-size:22px;margin-bottom:6px}
-.gate p.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
-.shell{display:flex;min-height:100vh}
-main{flex:1;padding:30px 32px;min-width:0}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-h1{font-size:28px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:9px 18px;font-size:14px;color:var(--dim);cursor:pointer;user-select:none}
-.chip.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.row1{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}
-.row1 b{font-size:19px;word-break:break-all}
-.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:6px 0;gap:10px}
-.mono{font-family:ui-monospace,Menlo,monospace;color:#b9bdd6;direction:ltr;text-align:left}
-.pill{border-radius:10px;padding:4px 11px;font-size:12px;white-space:nowrap}
-.ok{background:rgba(46,204,113,.15);color:#4ade80}
-.off{background:rgba(255,193,7,.15);color:#fbbf24}
-.exp{background:rgba(229,72,58,.15);color:#ff6b6b}
-.row2{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #1C2334;flex-wrap:wrap}
-.a{color:#A78BFA;font-size:14px;cursor:pointer}
-.a.danger{color:#ff6b6b}
-.a.gold{color:var(--gold)}
-section.form{width:400px;flex:0 0 400px;background:#0E1118;border-right:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;overflow-y:auto}
-section.form h2{font-size:20px;margin-bottom:14px}
-label{display:block;font-size:13px;color:var(--dim);margin:10px 0 6px}
-input[type=text],input[type=password],input[type=date],input[type=datetime-local],textarea{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:#fff;font-size:15px;font-family:inherit;width:100%}
-textarea{min-height:90px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:var(--g1)}
-input.mono{direction:ltr;text-align:left}
-.btn{margin-top:20px;background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:14px;border-radius:12px;cursor:pointer;width:100%}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:500;margin-top:8px}
-.btn.mini{width:auto;margin:0;padding:9px 16px;font-size:13px;border-radius:20px}
-.hint{color:var(--dim);font-size:12px;margin-top:14px;text-align:center}
-.msg{font-size:13px;margin-top:10px;min-height:16px}
-.msg.err{color:#ff6b6b}.msg.ok{color:#4ade80}
-.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--dim)}
-.chk input{width:18px;height:18px;accent-color:#6D5BFF}
+:root{--bg:#0B0D12;--card:#11151F;--card2:#161C29;--txt:#EDEFF7;--dim:#8B93AD;--line:#1B2233;
+--g1:#6D5BFF;--g2:#B04CFF;--gold:#D4AF37;--ok:#34D399;--warn:#FBBF24;--bad:#F87171}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--txt);font-family:'Noto Sans Arabic',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;padding-bottom:80px}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+.gate{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:18px}
+.gate .box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.mark{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.gate h1{font-size:20px;margin-bottom:6px}
+.gate .sub{color:var(--dim);font-size:13px;margin-bottom:16px}
+label{display:block;font-size:12px;color:var(--dim);margin:11px 0 6px}
+input{width:100%;background:#0B0D12;border:1px solid var(--line);border-radius:12px;padding:14px 15px;color:#fff;font-size:15px;font-family:inherit}
+input:focus{outline:none;border-color:var(--g1)}
+input.mono{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.btn{width:100%;padding:16px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:500;font-size:14px;padding:13px}
+.msg{font-size:13px;margin-top:10px;min-height:16px;line-height:1.7}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;font-size:15px}
+.gear{width:40px;height:40px;border-radius:13px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--dim);cursor:pointer}
+h1{font-size:19px;margin-bottom:10px}
+.steps{display:flex;gap:6px;margin-bottom:12px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.25s}
+.steps span.on{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.two{display:flex;gap:8px}
+.two>div{flex:1;min-width:0}
+.chk{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:14px;color:var(--dim)}
+.chk input{width:20px;height:20px;accent-color:#6D5BFF}
+.h2{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--dim);margin:20px 0 10px}
+.h2 span{cursor:pointer;color:#A78BFA;font-size:13px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.hd{display:flex;align-items:center;gap:10px;padding:15px 16px;cursor:pointer}
+.hd b{flex:1;font-size:15px}
+.pill{border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.on{background:rgba(52,211,153,.16);color:var(--ok)}
+.off{background:rgba(251,191,36,.16);color:var(--warn)}
+.exp{background:rgba(248,113,113,.16);color:var(--bad)}
+.caret{color:#5B6480;font-size:13px;transition:.2s}
+.it.open .caret{transform:rotate(180deg)}
+.bd{display:none;padding:0 16px 16px}
+.it.open .bd{display:block}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #171E2C;font-size:12px;color:var(--dim)}
+.row i{font-family:ui-monospace,Menlo,monospace;direction:ltr;color:#A9B0C9;font-style:normal;word-break:break-all}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts div{padding:12px;text-align:center;border-radius:12px;background:var(--card2);font-size:13px;color:#C7CBE0;cursor:pointer}
+.acts div.p{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+.acts div.d{color:#FCA5A5}
+.fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 12px 28px rgba(109,91,255,.45);cursor:pointer;z-index:20}
+.sheet{position:fixed;inset:0;background:rgba(4,6,12,.72);display:flex;align-items:flex-end;justify-content:center;z-index:40}
+.sheet .in{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px;max-height:88vh;overflow:auto}
+.sheet h3{font-size:17px;margin-bottom:4px}
+.sheet .sub{color:var(--dim);font-size:12px;margin-bottom:12px}
+textarea{width:100%;min-height:96px;background:#0B0D12;border:1px solid var(--line);border-radius:12px;padding:13px;color:#fff;font-size:14px;font-family:inherit;resize:vertical}
 .hide{display:none!important}
-.overlay{position:fixed;inset:0;background:rgba(4,6,12,.72);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
-.modal{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
-.modal h3{font-size:17px;margin-bottom:6px}
-.modal .sub{color:var(--dim);font-size:12px;margin-bottom:12px}
-@media(max-width:1000px){section.form{width:44vw;flex:0 0 44vw;padding:16px 14px}main{padding:16px}.grid{grid-template-columns:1fr}h1{font-size:20px}header{gap:10px}.chip{padding:7px 13px;font-size:12px}section.form h2{font-size:17px}label{font-size:12px}input[type=text],input[type=password],input[type=date],input[type=datetime-local],textarea{padding:10px 11px;font-size:13px}.btn{font-size:14px;padding:12px}}
+@media(min-width:700px){.wrap{padding:26px}.acts{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
-<div class="gate hide" id="gateSetup">
+<div class="gate" id="gateSetup" hidden>
   <div class="box">
     <div class="mark">▶</div>
     <h1>Ugeen — صفحة التحكم</h1>
-    <p class="sub">أول مرة: أنشئ كلمة سر التحكم ديالك</p>
+    <div class="sub">أول مرة: أنشئ كلمة سر التحكم ديالك</div>
     <label>كلمة سر التحكم (6 حروف على الأقل)</label><input id="setupKey" type="password" placeholder="6 حروف على الأقل">
     <label>عاود كتبها</label><input id="setupKey2" type="password" placeholder="نفس الكلمة">
-    <button class="btn" id="setupBtn">إنشاء</button>
+    <button class="btn" id="setupBtn" style="margin-top:16px">إنشاء</button>
     <div class="msg" id="setupMsg"></div>
   </div>
 </div>
 
-<div class="gate hide" id="gateLogin">
+<div class="gate" id="gateLogin" hidden>
   <div class="box">
     <div class="mark">▶</div>
     <h1>Ugeen — صفحة التحكم</h1>
-    <p class="sub">دخل بكلمة سر التحكم</p>
+    <div class="sub">دخل بكلمة سر التحكم</div>
     <label>كلمة السر</label><input id="keyInput" type="password" placeholder="كلمة السر">
-    <button class="btn" id="loginBtn">دخول</button>
+    <button class="btn" id="loginBtn" style="margin-top:16px">دخول</button>
     <div class="msg" id="loginMsg"></div>
   </div>
 </div>
 
-<div class="shell hide" id="panel">
-  <main>
-    <header>
-      <h1>الحسابات</h1>
-      <div class="filters">
-        <span class="chip on" data-f="all">الكل</span>
-        <span class="chip" data-f="on">مفعل</span>
-        <span class="chip" data-f="off">موقوف</span>
-        <span class="chip" data-f="exp">منتهي</span>
-        <button class="btn mini" id="broadcastBtn">رسالة للكل</button>
-      </div>
-    </header>
-    <div class="grid" id="grid"></div>
-    <div class="msg" id="listMsg"></div>
-  </main>
+<div class="wrap hide" id="panel">
+  <div class="top">
+    <div class="brand"><span class="logo">▶</span>Ugeen</div>
+    <div class="gear" id="gearBtn">⚙</div>
+  </div>
 
-  <section class="form">
-    <h2 id="formTitle">زيد حساب</h2>
-    <label>اسم المستخدم ديال التطبيق</label><input id="fUser" class="mono" placeholder="new01">
-    <label>كلمة السر ديال التطبيق</label><input id="fPass" type="password" placeholder="••••••••">
-    <label>لاين Ugeen — السيرفر</label><input id="fHost" class="mono" value="https://ugeen.live:25463">
-    <label>لاين Ugeen — المستخدم</label><input id="fLuser" class="mono" placeholder="line-user">
-    <label>لاين Ugeen — كلمة السر</label><input id="fLpass" class="mono" placeholder="••••••">
+  <h1 id="formTitle">زيد حساب</h1>
+  <div class="steps"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+  <div class="form">
+    <label>اسم المستخدم فالتطبيق</label><input id="fUser" class="mono" placeholder="new01">
+    <label>كلمة السر فالتطبيق</label><input id="fPass" type="password" placeholder="••••••••">
+    <div class="two">
+      <div><label>مستخدم اللاين</label><input id="fLuser" class="mono" placeholder="line-user"></div>
+      <div><label>كلمة سر اللاين</label><input id="fLpass" type="password" placeholder="••••••"></div>
+    </div>
+    <label>السيرفر</label><input id="fHost" class="mono" value="https://ugeen.live:25463">
     <label>كيسالي فـ (افتراضي 30 يوم)</label><input id="fExp" type="date">
     <div class="chk"><input id="fActive" type="checkbox" checked><span>الحساب مفعل</span></div>
-    <button class="btn" id="saveBtn">حفظ الحساب</button>
-    <button class="btn ghost" id="testBtn">فحص اللاين</button>
-    <button class="btn ghost hide" id="cancelBtn">إلغاء التعديل</button>
+    <button class="btn" id="saveBtn" style="margin-top:16px">حفظ ومتابعة</button>
+    <button class="btn ghost hide" id="cancelBtn" style="margin-top:8px">إلغاء التعديل</button>
+    <button class="btn ghost" id="testBtn" style="margin-top:8px">فحص اللاين</button>
     <div class="msg" id="formMsg"></div>
-    <p class="hint">اللاين ما كيبانش للمستخدم فالتطبيق.</p>
-    <hr style="border:0;border-top:1px solid var(--line);margin:20px 0 6px">
-    <h2 style="font-size:16px">تنبيهات التلغرام</h2>
-    <label>توكن البوت</label><input id="tgToken" class="mono" placeholder="123456:ABC...">
-    <label>Chat ID</label><input id="tgChat" class="mono" placeholder="123456789">
-    <button class="btn ghost" id="tgSave">حفظ الإعدادات</button>
-    <button class="btn ghost" id="tgTest">صيفط تجربة</button>
-    <button class="btn ghost" id="tgFind">جيب Chat ID أوتوماتيك</button>
-    <div class="msg" id="tgMsg"></div>
-  </section>
+  </div>
+
+  <div class="h2"><span>الحسابات</span><span id="broadcastBtn">✉ رسالة للكل</span></div>
+  <div id="list"></div>
+  <div class="msg" id="listMsg"></div>
 </div>
 
-<div class="overlay hide" id="msgOverlay">
-  <div class="modal">
+<div class="fab hide" id="fab">+</div>
+
+<div class="sheet hide" id="msgSheet">
+  <div class="in">
     <h3 id="msgTitle">رسالة</h3>
-    <p class="sub" id="msgSub"></p>
-    <label>نص الرسالة</label><textarea id="mBody" placeholder="مثال: غادي نديرو صيانة الليلة من 12 حتى 2"></textarea>
+    <div class="sub" id="msgSub"></div>
+    <label>نص الرسالة</label><textarea id="mBody" placeholder="مثال: صيانة الليلة من 12 حتى 2"></textarea>
     <label>كتبان من (اختياري)</label><input id="mStart" type="datetime-local">
-    <label>حتال (اختياري — كتختفي بوحدها)</label><input id="mEnd" type="datetime-local">
+    <label>حتال (اختياري)</label><input id="mEnd" type="datetime-local">
     <div class="chk"><input id="mActive" type="checkbox" checked><span>مفعلة</span></div>
-    <button class="btn" id="mSave">صيفط الرسالة</button>
-    <button class="btn ghost" id="mCancel">إلغاء</button>
+    <button class="btn" id="mSave" style="margin-top:14px">صيفط الرسالة</button>
+    <button class="btn ghost" id="mCancel" style="margin-top:8px">إلغاء</button>
     <div class="msg" id="mMsg"></div>
+  </div>
+</div>
+
+<div class="sheet hide" id="tgSheet">
+  <div class="in">
+    <h3>تنبيهات التلغرام</h3>
+    <div class="sub">تنبيه 24 ساعة قبل الانتهاء + زر تجديد</div>
+    <label>توكن البوت</label><input id="tgToken" class="mono" placeholder="123456:ABC...">
+    <label>Chat ID</label><input id="tgChat" class="mono" placeholder="123456789">
+    <button class="btn" id="tgSave" style="margin-top:14px">حفظ الإعدادات</button>
+    <button class="btn ghost" id="tgFind" style="margin-top:8px">جيب Chat ID أوتوماتيك</button>
+    <button class="btn ghost" id="tgTest" style="margin-top:8px">صيفط تجربة</button>
+    <button class="btn ghost" id="tgClose" style="margin-top:8px">سد</button>
+    <div class="msg" id="tgMsg"></div>
   </div>
 </div>
 
 <script>
 window.addEventListener('error',function(e){
-  try{
-    var b=document.getElementById('bootErr');
+  try{ var b=document.getElementById('bootErr');
     if(!b){ b=document.createElement('div'); b.id='bootErr'; b.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#7f1d1d;color:#fff;padding:10px;font:12px system-ui;z-index:999'; document.body.appendChild(b); }
     b.textContent='خطأ فالصفحة: '+(e.message||'JS');
   }catch(x){}
@@ -152,158 +164,98 @@ window.addEventListener('error',function(e){
 const API='https://drrpfjfafzibovpbphta.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_AmYsgn55E3SHMFiEBa4nFQ_Ycrs-aHt';
 const DEF_HOST='https://ugeen.live:25463';
+const PANEL='https://ugeen.live/dashboard.html';
 let adminKey=sessionStorage.getItem('ugeen_key')||'';
-let rows=[],filter='all',editId=null,msgUser=null;
+let rows=[],editId=null,msgUser=null,openId=null;
 const $=id=>document.getElementById(id);
 
 async function rpc(fn,body){
   try{
     const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify(body||{})});
     const t=await r.text();
-    if(!r.ok){
-      let msg=t;
-      try{ const j=JSON.parse(t); msg=(j.message||j.hint||t); }catch(e){}
-      return {ok:false,error:'HTTP '+r.status+(msg?(' — '+String(msg).slice(0,180)):'')};
-    }
+    if(!r.ok){ let m=t; try{const j=JSON.parse(t); m=(j.message||j.hint||t);}catch(e){} return {ok:false,error:'HTTP '+r.status+(m?(' — '+String(m).slice(0,180)):'')}; }
     try{return JSON.parse(t)}catch(e){return {ok:false,error:'HTTP '+r.status+' — رد غير متوقع'}}
   }catch(e){return {ok:false,error:'شبكة: '+(e&&e.message?e.message:'ما كاين اتصال')}}
 }
-function setMsg(id,text,ok){const el=$(id);el.textContent=text||'';el.className='msg '+(ok?'ok':'err')}
+function setMsg(id,t,ok){const el=$(id);el.textContent=t||'';el.className='msg '+(ok?'ok':'err')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function pad(n){return String(n).padStart(2,'0')}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function plusDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-function statusOf(x){ if(x.expires && x.expires < todayStr()) return 'exp'; return x.active?'on':'off' }
+function statusOf(x){ if(x.expires && x.expires<todayStr()) return 'exp'; return x.active?'on':'off' }
 const LABEL={on:'مفعل',off:'موقوف',exp:'منتهي'};
 
+/* gates */
 $('setupBtn').onclick=async()=>{
-  const btn=$('setupBtn');
-  const a=$('setupKey').value.trim(),b=$('setupKey2').value.trim();
+  const b=$('setupBtn'), a=$('setupKey').value.trim(), c=$('setupKey2').value.trim();
   setMsg('setupMsg','');
   if(a.length<6) return setMsg('setupMsg','كلمة السر خاصها 6 حروف على الأقل');
-  if(a!==b) return setMsg('setupMsg','الكلمتين ما متساويينش');
-  btn.disabled=true; btn.textContent='كنسجل...';
+  if(a!==c) return setMsg('setupMsg','الكلمتين ما متساويينش');
+  b.disabled=true; b.textContent='كنسجل...';
   const r=await rpc('ugeen_admin_setup',{p_key:a});
-  btn.disabled=false; btn.textContent='إنشاء';
+  b.disabled=false; b.textContent='إنشاء';
   if(r.ok){adminKey=a;sessionStorage.setItem('ugeen_key',a);enter();return;}
-  if(r.error==='already_set'){
-    setMsg('setupMsg','كلمة السر ديجا موجودة. دخل بيها.');
-    $('gateSetup').classList.add('hide'); $('gateLogin').classList.remove('hide');
-    return;
-  }
+  if(r.error==='already_set'){ setMsg('setupMsg','كلمة السر ديجا موجودة. دخل بيها.'); show('gateLogin'); return; }
   setMsg('setupMsg','ما تسجلتش: '+r.error);
 };
-
 $('loginBtn').onclick=async()=>{
-  const btn=$('loginBtn'); const k=$('keyInput').value.trim();
+  const b=$('loginBtn'), k=$('keyInput').value.trim();
   setMsg('loginMsg','');
   if(!k) return setMsg('loginMsg','كتب كلمة السر');
-  btn.disabled=true; btn.textContent='كندخل...';
+  b.disabled=true; b.textContent='كندخل...';
   const ok=await rpc('ugeen_admin_check',{p_key:k});
-  btn.disabled=false; btn.textContent='دخول';
+  b.disabled=false; b.textContent='دخول';
   if(ok===true){adminKey=k;sessionStorage.setItem('ugeen_key',k);enter();}
   else if(ok===false) setMsg('loginMsg','كلمة السر غالطة');
   else setMsg('loginMsg','ما قدرناش نتحققو: '+(ok&&ok.error?ok.error:'خطأ'));
 };
-
+function show(id){
+  ['gateSetup','gateLogin'].forEach(x=>{ $(x).hidden=(x!==id); });
+  $('panel').classList.toggle('hide', id!=='panel');
+  $('fab').classList.toggle('hide', id!=='panel');
+}
 async function boot(){
   if(adminKey && await rpc('ugeen_admin_check',{p_key:adminKey})===true) return enter();
   const r=await rpc('ugeen_admin_setup',{p_key:'x'});
-  if(r.error==='already_set'){ $('gateSetup').classList.add('hide'); $('gateLogin').classList.remove('hide'); }
-  else { $('gateLogin').classList.add('hide'); $('gateSetup').classList.remove('hide'); }
+  if(r.error==='already_set') show('gateLogin'); else show('gateSetup');
 }
+function enter(){ show('panel'); resetForm(); load(); }
 
-function enter(){
-  $('gateSetup').classList.add('hide');$('gateLogin').classList.add('hide');$('panel').classList.remove('hide');
-  resetForm();load();loadTg();
+/* form */
+function steps(){
+  const a=$('fUser').value.trim()&&$('fPass').value;
+  const b=$('fLuser').value.trim()&&$('fLpass').value;
+  const c=$('fExp').value;
+  $('s1').className=a?'on':''; $('s2').className=b?'on':''; $('s3').className=c?'on':'';
 }
-
-async function load(){
-  const r=await rpc('ugeen_admin_list',{p_key:adminKey});
-  if(!r.ok){
-    if(r.error==='bad_key'){sessionStorage.removeItem('ugeen_key');adminKey='';$('panel').classList.add('hide');$('gateLogin').classList.remove('hide');setMsg('loginMsg','كلمة السر ما بقاتش صالحة');return}
-    setMsg('listMsg','تعذر تحميل الحسابات');return;
-  }
-  rows=r.rows||[];render();
-}
-
-function render(){
-  const g=$('grid');
-  const list=rows.filter(x=>filter==='all'?true:statusOf(x)===filter);
-  if(!list.length){g.innerHTML='<div style="color:var(--dim);font-size:14px">ما كاين حتى حساب</div>';return}
-  g.innerHTML=list.map(x=>{
-    const st=statusOf(x);
-    return `<div class="acc">
-      <div class="row1"><b>${esc(x.app_user)}</b><span class="pill ${st}">${LABEL[st]}</span></div>
-      <div class="meta"><span>اللاين</span><i class="mono">${esc(x.line_user||'')}</i></div>
-      <div class="meta"><span>كيسالي</span><i class="mono">${esc(x.expires||'—')}</i></div>
-      <div class="row2">
-        <span class="a gold" onclick="openMsg('${esc(x.app_user)}')">رسالة</span>
-        <span class="a" onclick="editAcc('${x.id}')">تعديل</span>
-        <span class="a danger" onclick="delAcc('${x.id}')">حذف</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
-  c.classList.add('on');filter=c.dataset.f;render();
-});
-
-window.editAcc=id=>{
-  const x=rows.find(r=>r.id===id); if(!x) return;
-  editId=id;
-  $('formTitle').textContent='تعديل حساب';
-  $('saveBtn').textContent='حفظ التعديلات';
-  $('cancelBtn').classList.remove('hide');
-  $('fUser').value=x.app_user||'';
-  $('fPass').value='';
-  $('fHost').value=x.line_host||DEF_HOST;
-  $('fLuser').value=x.line_user||'';
-  $('fLpass').value='';
-  $('fExp').value=x.expires||plusDays(30);
-  $('fActive').checked=!!x.active;
-  setMsg('formMsg','');
-  window.scrollTo({top:0,behavior:'smooth'});
-};
-
-window.delAcc=async id=>{
-  if(!confirm('تحذف هاد الحساب؟')) return;
-  const r=await rpc('ugeen_admin_delete',{p_key:adminKey,p_id:id});
-  if(r.ok){ if(editId===id) resetForm(); load(); } else setMsg('formMsg','تعذر الحذف');
-};
-
+['fUser','fPass','fLuser','fLpass','fExp'].forEach(i=>$(i).addEventListener('input',steps));
 function resetForm(){
   editId=null;
   $('formTitle').textContent='زيد حساب';
-  $('saveBtn').textContent='حفظ الحساب';
+  $('saveBtn').textContent='حفظ ومتابعة';
   $('cancelBtn').classList.add('hide');
   ['fUser','fPass','fLuser','fLpass'].forEach(i=>$(i).value='');
-  $('fHost').value=DEF_HOST;
-  $('fExp').value=plusDays(30);
-  $('fActive').checked=true;
-  setMsg('formMsg','');
+  $('fHost').value=DEF_HOST; $('fExp').value=plusDays(30); $('fActive').checked=true;
+  setMsg('formMsg',''); steps();
 }
 $('cancelBtn').onclick=resetForm;
+$('fab').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
 $('saveBtn').onclick=async()=>{
-  const body={
-    p_key:adminKey,p_id:editId,
+  const body={p_key:adminKey,p_id:editId,
     p_user:$('fUser').value.trim(),p_pass:$('fPass').value,
-    p_host:$('fHost').value.trim(),p_luser:$('fLuser').value.trim(),p_lpass:$('fLpass').value.trim(),
+    p_host:$('fHost').value.trim()||DEF_HOST,p_luser:$('fLuser').value.trim(),p_lpass:$('fLpass').value.trim(),
     p_label:$('fUser').value.trim(),p_active:$('fActive').checked,
-    p_expires:$('fExp').value||plusDays(30)
-  };
+    p_expires:$('fExp').value||plusDays(30)};
   if(!body.p_user) return setMsg('formMsg','كتب اسم المستخدم');
-  if(!editId && !body.p_pass) return setMsg('formMsg','كتب كلمة السر ديال التطبيق');
-  if(!body.p_host||!body.p_luser) return setMsg('formMsg','عمر بيانات اللاين');
+  if(!editId && !body.p_pass) return setMsg('formMsg','كتب كلمة السر فالتطبيق');
+  if(!body.p_luser) return setMsg('formMsg','كتب مستخدم اللاين');
   if(!editId && !body.p_lpass) return setMsg('formMsg','كتب كلمة سر اللاين');
-  $('saveBtn').disabled=true;
+  const b=$('saveBtn'); b.disabled=true; b.textContent='كنحفظ...';
   const r=await rpc('ugeen_admin_save',body);
-  $('saveBtn').disabled=false;
+  b.disabled=false; b.textContent=editId?'حفظ التعديلات':'حفظ ومتابعة';
   if(r.ok){ const wasEdit=!!editId; resetForm(); await load(); setMsg('formMsg',wasEdit?'تعدل الحساب':'تزاد الحساب',true); }
-  else setMsg('formMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':'تعذر الحفظ');
+  else setMsg('formMsg','تعذر الحفظ: '+r.error);
 };
 
 $('testBtn').onclick=async()=>{
@@ -311,54 +263,100 @@ $('testBtn').onclick=async()=>{
   const u=$('fLuser').value.trim(), pw=$('fLpass').value;
   if(!u||!pw) return setMsg('formMsg','عمر مستخدم وكلمة سر اللاين باش نفحصو');
   setMsg('formMsg','كنفحص اللاين...');
-  const url=host+'/player_api.php?username='+encodeURIComponent(u)+'&password='+encodeURIComponent(pw);
   try{
-    const r=await fetch(url,{method:'GET'});
-    const txt=(await r.text()).slice(0,300);
-    setMsg('formMsg','HTTP '+r.status+' — '+txt, r.ok);
-  }catch(e){ setMsg('formMsg','ما قدرناش نوصلو للسيرفر من المتصفح (CORS أو الشبكة).'); }
+    const r=await fetch(host+'/player_api.php?username='+encodeURIComponent(u)+'&password='+encodeURIComponent(pw));
+    const t=(await r.text()).slice(0,240);
+    setMsg('formMsg','HTTP '+r.status+' — '+t, r.ok);
+  }catch(e){ setMsg('formMsg','ما قدرناش نوصلو من المتصفح (CORS أو الشبكة).'); }
 };
 
-/* ---------- messages ---------- */
-function openMsg(user){
-  msgUser=user||null;
-  $('msgTitle').textContent = user? ('رسالة لـ '+user) : 'رسالة للكل';
-  $('msgSub').textContent = user? 'كتظهر فالتطبيق ديال هاد الحساب.' : 'كتظهر فالتطبيقات كاملة.';
-  $('mBody').value='';$('mStart').value='';$('mEnd').value='';$('mActive').checked=true;
-  setMsg('mMsg','');
-  $('msgOverlay').classList.remove('hide');
+/* list */
+async function load(){
+  const r=await rpc('ugeen_admin_list',{p_key:adminKey});
+  if(!r.ok){
+    if(r.error==='bad_key'){sessionStorage.removeItem('ugeen_key');adminKey='';show('gateLogin');setMsg('loginMsg','كلمة السر ما بقاتش صالحة');return}
+    setMsg('listMsg','تعذر تحميل الحسابات: '+r.error);return;
+  }
+  rows=r.rows||[]; render();
 }
-$('broadcastBtn').onclick=()=>openMsg(null);
-$('mCancel').onclick=()=>$('msgOverlay').classList.add('hide');
-$('msgOverlay').onclick=e=>{ if(e.target===$('msgOverlay')) $('msgOverlay').classList.add('hide'); };
+function render(){
+  const el=$('list');
+  if(!rows.length){ el.innerHTML='<div style="color:var(--dim);font-size:13px;padding:8px 2px">ما كاين حتى حساب</div>'; return }
+  el.innerHTML=rows.map(x=>{
+    const st=statusOf(x);
+    return `<div class="it ${openId===x.id?'open':''}" data-id="${x.id}">
+      <div class="hd" onclick="toggle('${x.id}')"><b>${esc(x.app_user)}</b><span class="pill ${st}">${LABEL[st]}</span><span class="caret">▾</span></div>
+      <div class="bd">
+        <div class="row"><span>اللاين</span><i>${esc(x.line_user||'')}</i></div>
+        <div class="row"><span>السيرفر</span><i>${esc(x.line_host||'')}</i></div>
+        <div class="row"><span>كيسالي</span><i>${esc(x.expires||'—')}</i></div>
+        <div class="acts">
+          <div class="p" onclick="openMsg('${esc(x.app_user)}')">✉ رسالة</div>
+          <div onclick="editAcc('${x.id}')">تعديل</div>
+          <div onclick="unblock()">فك التعليق</div>
+          <div class="d" onclick="delAcc('${x.id}')">حذف</div>
+        </div>
+      </div></div>`;
+  }).join('');
+}
+window.toggle=id=>{ openId = (openId===id?null:id); render(); };
+window.editAcc=id=>{
+  const x=rows.find(r=>r.id===id); if(!x) return;
+  editId=id; openId=id;
+  $('formTitle').textContent='تعديل حساب';
+  $('saveBtn').textContent='حفظ التعديلات';
+  $('cancelBtn').classList.remove('hide');
+  $('fUser').value=x.app_user||''; $('fPass').value='';
+  $('fHost').value=x.line_host||DEF_HOST; $('fLuser').value=x.line_user||''; $('fLpass').value='';
+  $('fExp').value=x.expires||plusDays(30); $('fActive').checked=!!x.active;
+  setMsg('formMsg',''); steps(); window.scrollTo({top:0,behavior:'smooth'});
+};
+window.delAcc=async id=>{
+  if(!confirm('تحذف هاد الحساب؟')) return;
+  const r=await rpc('ugeen_admin_delete',{p_key:adminKey,p_id:id});
+  if(r.ok){ if(editId===id) resetForm(); load(); } else setMsg('listMsg','تعذر الحذف');
+};
+window.unblock=()=>{ window.open(PANEL,'_blank'); };
 
+/* messages */
+window.openMsg=user=>{
+  msgUser=user||null;
+  $('msgTitle').textContent=user?('رسالة لـ '+user):'رسالة للكل';
+  $('msgSub').textContent=user?'كتظهر فالتطبيق ديال هاد الحساب.':'كتظهر فالتطبيقات كاملة.';
+  $('mBody').value='';$('mStart').value='';$('mEnd').value='';$('mActive').checked=true;setMsg('mMsg','');
+  $('msgSheet').classList.remove('hide');
+};
+$('broadcastBtn').onclick=()=>openMsg(null);
+$('mCancel').onclick=()=>$('msgSheet').classList.add('hide');
 $('mSave').onclick=async()=>{
-  const body={
-    p_key:adminKey,p_id:null,p_user:msgUser,
-    p_body:$('mBody').value.trim(),
-    p_starts:$('mStart').value? new Date($('mStart').value).toISOString():null,
-    p_ends:$('mEnd').value? new Date($('mEnd').value).toISOString():null,
-    p_active:$('mActive').checked
-  };
+  const body={p_key:adminKey,p_id:null,p_user:msgUser,p_body:$('mBody').value.trim(),
+    p_starts:$('mStart').value?new Date($('mStart').value).toISOString():null,
+    p_ends:$('mEnd').value?new Date($('mEnd').value).toISOString():null,
+    p_active:$('mActive').checked};
   if(!body.p_body) return setMsg('mMsg','كتب نص الرسالة');
+  const b=$('mSave'); b.disabled=true; b.textContent='كنصيفط...';
   const r=await rpc('ugeen_msgs_save',body);
-  if(r.ok){ $('msgOverlay').classList.add('hide'); setMsg('listMsg','تصيفطت الرسالة',true); }
-  else setMsg('mMsg',r.error==='bad_key'?'كلمة السر ما بقاتش صالحة':'تعذر الإرسال');
+  b.disabled=false; b.textContent='صيفط الرسالة';
+  if(r.ok){ $('msgSheet').classList.add('hide'); setMsg('listMsg','تصيفطت الرسالة',true); }
+  else setMsg('mMsg','تعذر الإرسال: '+r.error);
 };
 
+/* telegram */
+$('gearBtn').onclick=()=>{ $('tgSheet').classList.remove('hide'); loadTg(); };
+$('tgClose').onclick=()=>$('tgSheet').classList.add('hide');
 async function loadTg(){
   const r=await rpc('ugeen_tg_get',{p_key:adminKey});
   if(r.ok){ if(r.chat) $('tgChat').value=r.chat; if(r.has_token) $('tgToken').placeholder='محفوظ ديجا (خليه خاوي باش ما يتبدلش)'; }
 }
 $('tgSave').onclick=async()=>{
   const r=await rpc('ugeen_tg_set',{p_key:adminKey,p_token:$('tgToken').value.trim()||null,p_chat:$('tgChat').value.trim()||null});
-  if(r.ok){ setMsg('tgMsg','تحفظو',true); $('tgToken').value=''; loadTg(); } else setMsg('tgMsg','تعذر الحفظ');
+  if(r.ok){ setMsg('tgMsg','تحفظو',true); $('tgToken').value=''; loadTg(); } else setMsg('tgMsg','تعذر الحفظ: '+r.error);
 };
 $('tgFind').onclick=async()=>{
   setMsg('tgMsg','كنقلب فالتلغرام...');
   const r=await rpc('ugeen_tg_discover',{p_key:adminKey});
   if(r.ok){ $('tgChat').value=r.chat; setMsg('tgMsg','لقيت الـ chat id: '+r.chat,true); }
-  else setMsg('tgMsg', r.error==='no_token'?'حط التوكن وحفظ قبل':(r.error==='no_updates'?'صيفط /start للبوت من التلغرام وعاود':'تعذر، عاود'));
+  else setMsg('tgMsg', r.error==='no_token'?'حط التوكن وحفظ قبل':(r.error==='no_updates'?'صيفط /start للبوت وعاود':'تعذر، عاود'));
 };
 $('tgTest').onclick=async()=>{
   const r=await rpc('ugeen_tg_test',{p_key:adminKey});
