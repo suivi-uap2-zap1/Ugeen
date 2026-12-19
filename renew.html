@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ugeen — تجديد الحساب</title>
+<style>
+:root{--bg:#0B0D12;--card:#141926;--txt:#EDEDED;--dim:#8A90A0;--g1:#6D5BFF;--g2:#B04CFF;--line:#252E4A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--txt);font-family:'Noto Sans Arabic',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.mark{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+h1{font-size:19px;margin-bottom:8px}
+p{color:var(--dim);font-size:14px;line-height:1.9}
+.ok{color:#4ade80;font-weight:700}
+.err{color:#ff6b6b;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="mark">▶</div>
+  <h1>Ugeen — تجديد الحساب</h1>
+  <p id="msg">كنتحقق...</p>
+</div>
+<script>
+const API='https://drrpfjfafzibovpbphta.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_AmYsgn55E3SHMFiEBa4nFQ_Ycrs-aHt';
+const t=new URLSearchParams(location.search).get('t')||'';
+const msg=document.getElementById('msg');
+(async()=>{
+  if(!t){ msg.innerHTML='<span class="err">الرابط ناقص.</span>'; return; }
+  try{
+    const r=await fetch(API+'ugeen_renew',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({p_token:t})});
+    const j=await r.json();
+    if(j && j.ok){
+      msg.innerHTML='<span class="ok">ugeen_app — تمدد الحساب '+ (j.user||'') +' 30 يوم ✅</span><br>كيسالي دابا فـ: '+ (j.expires||'');
+    } else {
+      msg.innerHTML='<span class="err">ما قدرناش نمددو الحساب.</span><br>'+(j&&j.error==='bad_token'?'الرابط غير صالح.':'عاود من بعد.');
+    }
+  }catch(e){ msg.innerHTML='<span class="err">ما كاين اتصال.</span>'; }
+})();
+</script>
+</body>
+</html>
