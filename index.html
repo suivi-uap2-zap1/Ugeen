@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SimoTele — صفحة التحكم</title>
+<title>Ugeen — صفحة التحكم</title>
 <style>
 :root{--bg:#0B0D12;--card:#141926;--card2:#1B2233;--txt:#EDEDED;--dim:#8A90A0;--gold:#D4AF37;
 --g1:#6D5BFF;--g2:#B04CFF;--line:#252E4A}
@@ -57,7 +57,7 @@ input.mono{direction:ltr;text-align:left}
 <div class="gate" id="gateSetup">
   <div class="box">
     <div class="mark" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2))">▶</div>
-    <h1>SimoTele — صفحة التحكم</h1>
+    <h1>Ugeen — صفحة التحكم</h1>
     <p class="sub">أول مرة: أنشئ كلمة سر التحكم ديالك</p>
     <label>كلمة سر التحكم</label><input id="setupKey" type="password" placeholder="6 حروف على الأقل">
     <label>عاود كتبها</label><input id="setupKey2" type="password" placeholder="نفس الكلمة">
@@ -69,7 +69,7 @@ input.mono{direction:ltr;text-align:left}
 <div class="gate hide" id="gateLogin">
   <div class="box">
     <div class="mark" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g2))">▶</div>
-    <h1>SimoTele — صفحة التحكم</h1>
+    <h1>Ugeen — صفحة التحكم</h1>
     <p class="sub">دخل بكلمة سر التحكم</p>
     <label>كلمة السر</label><input id="keyInput" type="password" placeholder="كلمة السر">
     <button class="btn" id="loginBtn">دخول</button>
@@ -110,7 +110,7 @@ input.mono{direction:ltr;text-align:left}
 <script>
 const API='https://drrpfjfafzibovpbphta.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_AmYsgn55E3SHMFiEBa4nFQ_Ycrs-aHt';
-let adminKey=sessionStorage.getItem('simotele_key')||'';
+let adminKey=sessionStorage.getItem('ugeen_key')||'';
 let rows=[],filter='all',editId=null;
 const $=id=>document.getElementById(id);
 
@@ -135,14 +135,14 @@ $('setupBtn').onclick=async()=>{
   if(a.length<6) return setMsg('setupMsg','كلمة السر خاصها 6 حروف على الأقل');
   if(a!==b) return setMsg('setupMsg','الكلمتين ما متساويينش');
   const r=await rpc('ugeen_admin_setup',{p_key:a});
-  if(r.ok){adminKey=a;sessionStorage.setItem('simotele_key',a);enter();}
+  if(r.ok){adminKey=a;sessionStorage.setItem('ugeen_key',a);enter();}
   else setMsg('setupMsg',r.error==='already_set'?'كلمة السر ديجا موجودة، دخل بها':(r.error==='network'?'ما كاين اتصال':'خطأ'));
 };
 
 $('loginBtn').onclick=async()=>{
   const k=$('keyInput').value.trim();
   const ok=await rpc('ugeen_admin_check',{p_key:k});
-  if(ok===true){adminKey=k;sessionStorage.setItem('simotele_key',k);enter();}
+  if(ok===true){adminKey=k;sessionStorage.setItem('ugeen_key',k);enter();}
   else setMsg('loginMsg','كلمة السر غالطة');
 };
 
@@ -161,7 +161,7 @@ function enter(){
 async function load(){
   const r=await rpc('ugeen_admin_list',{p_key:adminKey});
   if(!r.ok){
-    if(r.error==='bad_key'){sessionStorage.removeItem('simotele_key');adminKey='';$('panel').classList.add('hide');$('gateLogin').classList.remove('hide');setMsg('loginMsg','كلمة السر ما بقاتش صالحة');return}
+    if(r.error==='bad_key'){sessionStorage.removeItem('ugeen_key');adminKey='';$('panel').classList.add('hide');$('gateLogin').classList.remove('hide');setMsg('loginMsg','كلمة السر ما بقاتش صالحة');return}
     setMsg('formMsg','تعذر تحميل الحسابات');return;
   }
   rows=r.rows||[];render();
